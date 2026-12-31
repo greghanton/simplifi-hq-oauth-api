@@ -1,0 +1,17 @@
+# Weekly Composer updates. All options:
+# https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference
+version: 2
+updates:
+  - package-ecosystem: "composer"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    # Raise pull requests against the `master` branch
+    target-branch: "master"
+    # Combine all minor/patch bumps into a single weekly PR.
+    # Major bumps still arrive as individual PRs so they get real review.
+    groups:
+      composer-minor-patch:
+        update-types:
+          - "minor"
+          - "patch"
