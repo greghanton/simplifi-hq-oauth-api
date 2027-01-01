@@ -8,6 +8,15 @@ updates:
       interval: "weekly"
     # Raise pull requests against the `master` branch
     target-branch: "master"
+    # Include packages we only use indirectly: most security fixes are in those, and the default
+    # is to skip them. Small updates only, so they stay in the one weekly PR. (Composer only:
+    # GitHub doesn't support this for npm, which needs Dependabot security updates instead.)
+    allow:
+      - dependency-type: "direct"
+      - dependency-type: "indirect"
+        update-types:
+          - "version-update:semver-minor"
+          - "version-update:semver-patch"
     # Combine all minor/patch bumps into a single weekly PR.
     # Major bumps still arrive as individual PRs so they get real review.
     groups:
